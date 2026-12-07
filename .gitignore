@@ -1,0 +1,32 @@
+# Python environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# System and editor files
+.vscode/
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Logs
+*.log
