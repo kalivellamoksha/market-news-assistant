@@ -6,6 +6,10 @@ from app.services.entity_resolver import load_companies, normalize
 from app.services.event_extractor import company_specific_text
 
 
+# --------------------------------------------------
+# Positive financial sentiment indicators
+# --------------------------------------------------
+
 POSITIVE_PATTERNS = [
     r"\brecord (?:net )?profit\b",
     r"\brecord (?:high|sales|quarter)\b",
@@ -17,8 +21,29 @@ POSITIVE_PATTERNS = [
     r"\bhealthy\b",
     r"\b(?:growth|expansion|improved)\b",
     r"\b(?:profit|sales|revenue) (?:up|rise|growth)\b",
+
+    # Earnings and financial performance
+    r"\b(?:exceeding|exceeded|exceeds) expectations\b",
+    r"\b(?:beat|beats|beating) expectations\b",
+    r"\b(?:above|ahead of) expectations\b",
+    r"\b(?:better|stronger) than expected\b",
+    r"\b(?:improving|improved|higher) (?:profit )?margins\b",
+    r"\bmargin expansion\b",
+    r"\b(?:returned|returns) to profitability\b",
+    r"\b(?:recovery|recovered|recovering)\b",
+    r"\b(?:boosting|boosted) revenue\b",
+    r"\b(?:strong|robust) financial performance\b",
+
+    # Hinglish financial expressions
+    r"\b(?:munafa|munafe) (?:badha|badhe)\b",
+    r"\b(?:profit|revenue|sales) (?:badha|badhi|badhe)\b",
+    r"\b(?:fayda|faayda) hua\b",
 ]
 
+
+# --------------------------------------------------
+# Negative financial sentiment indicators
+# --------------------------------------------------
 
 NEGATIVE_PATTERNS = [
     r"\b(?:recall|recalls|recalled)\b",
@@ -36,8 +61,32 @@ NEGATIVE_PATTERNS = [
     r"\b(?:penalty|bankruptcy|fraud)\b",
     r"\b(?:gir gaya|gira|kamzor)\b",
     r"\b(?:profit|sales|revenue) (?:down|fall|decline)\b",
+
+    # Earnings deterioration and financial pressure
+    r"\b(?:declining|falling|shrinking|lower) (?:profit )?margins\b",
+    r"\bmargin (?:pressure|compression|decline)\b",
+    r"\b(?:missed|misses|missing) expectations\b",
+    r"\bbelow expectations\b",
+    r"\b(?:worse|weaker) than expected\b",
+    r"\b(?:declining|falling|shrinking) (?:profit|revenue|sales|demand)\b",
+    r"\b(?:net|financial|operating|quarterly) losses?\b",
+    r"\b(?:reported|posted|recorded) (?:a )?(?:net )?loss\b",
+    r"\b(?:production|operations) (?:disruption|halt)\b",
+    r"\b(?:disrupted|disrupting) production\b",
+    r"\b(?:compliance|regulatory) violations?\b",
+    r"\b(?:battery|equipment|product) failures?\b",
+    r"\b(?:cut|lowered|reduced) (?:its )?(?:forecast|guidance)\b",
+
+    # Hinglish financial expressions
+    r"\b(?:nuksan|nuksaan) hua\b",
+    r"\b(?:ghata|ghate)\b",
+    r"\b(?:profit|revenue|sales) (?:ghata|gira|gir gaya)\b",
 ]
 
+
+# --------------------------------------------------
+# Sentiment indicator matching
+# --------------------------------------------------
 
 def count_matches(text: str, patterns: list) -> int:
     """Count matching sentiment indicators."""
@@ -49,12 +98,16 @@ def count_matches(text: str, patterns: list) -> int:
     )
 
 
+# --------------------------------------------------
+# Sentiment classification
+# --------------------------------------------------
+
 def classify_sentiment(text: str) -> str:
     """Determine sentiment from company-specific evidence."""
 
     text = normalize(text)
 
-    # Acquisition speculation is not automatically positive.
+    # Acquisition denials are not automatically negative.
     if re.search(
         r"\b(?:denied|denies|baseless)\b",
         text,
@@ -74,6 +127,7 @@ def classify_sentiment(text: str) -> str:
         NEGATIVE_PATTERNS,
     )
 
+    # Preserve conflicting financial signals.
     if positive and negative:
         return "mixed"
 
@@ -85,6 +139,10 @@ def classify_sentiment(text: str) -> str:
 
     return "neutral"
 
+
+# --------------------------------------------------
+# Exact evidence extraction
+# --------------------------------------------------
 
 def extract_evidence(
     body: str,
@@ -132,6 +190,10 @@ def extract_evidence(
     )
 
 
+# --------------------------------------------------
+# Company-specific article analysis
+# --------------------------------------------------
+
 def analyze_article(
     article: dict,
     ticker: str,
@@ -161,6 +223,10 @@ def analyze_article(
         "quote": quote,
     }
 
+
+# --------------------------------------------------
+# Sentiment API response
+# --------------------------------------------------
 
 def build_sentiment(ticker: str) -> dict:
     """Build the sentiment response required by the API."""

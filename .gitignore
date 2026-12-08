@@ -1,32 +1,48 @@
-# Python environment
-.venv/
-venv/
-
 # Python cache
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
 
-# API keys and secrets
-.env
-.env.*
-!.env.example
+# Virtual environments
+.venv/
+venv/
+env/
 
-# Database files
-*.db
-*.sqlite
-*.sqlite3
-
-# Testing
+# Testing cache
 .pytest_cache/
 .coverage
 htmlcov/
 
-# System and editor files
-.vscode/
-.DS_Store
-__MACOSX/
-Thumbs.db
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
 
 # Logs
 *.log
+logs/
+
+# Debug files
+*_debug.txt
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

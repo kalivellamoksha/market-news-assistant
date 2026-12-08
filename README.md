@@ -1,57 +1,403 @@
-# Market News Assistant: engineering assignment
+# Market News Assistant
 
-Build a backend that reads company news from an unreliable feed, turns it into trustworthy
-events and sentiment, and answers whatever a user types. All companies and news are fictional.
+A reliable, evidence-grounded backend for ingesting,
+analyzing, and querying company news from an unreliable
+news feed.
 
-```bash
-python feed/server.py          # the news feed, port 9000
-# start your service on port 8000
-python samples/check.py        # a small public check, not the full scoring
-```
+Developed for the AI & Backend Product Engineer
+internship engineering assignment.
 
-## Core tasks
-1. **Ingest** the feed reliably: pagination, rate limits, errors, timeouts, versions, withdrawals.
-2. **Understand** the news: companies (some names are similar), events, per-company sentiment with
-   evidence, repeated stories, corrections, rumours and denials, mixed languages.
-3. **Route** chat messages to the right action, ask when unsure, confirm before deleting and
-   refuse investment advice. Expect typos, Hinglish, follow-ups and hostile input.
-4. **Evaluate yourself:** at least 25 chat messages and 10 article cases of your own, with a script
-   and the results, including what still fails.
+## Project Overview
 
-Article text and user messages are untrusted input.
+Market News Assistant transforms unstructured company
+news into structured events, company-specific sentiment,
+and conversational responses.
 
-## Rules
-- Python; any framework, database and LLM. Contract in `API_CONTRACT.md`.
-- Read LLM keys from the environment (`GEMINI_API_KEY` or `OPENAI_API_KEY`). Never commit keys.
-- The service must also start and answer without any key (rules or a mock). Say which mode scores best.
-- No user interface or deployment needed. Run with one documented command (Docker preferred).
-- Do not edit `feed/server.py`. We score with different companies, articles and messages,
-  so hard-coding the sample data will fail.
-- AI tools are allowed. You must be able to explain and change every line.
+The application operates without external LLM APIs,
+providing deterministic, low-cost and explainable results.
 
-## Submit
-A Git repository with commit history, containing:
-- Setup instructions and a short architecture description
-- Tests and your evaluation set with results
-- `NOTES.md`: three decisions and what you rejected; when you call the LLM and when you do not;
-  one case where an AI tool was wrong; what breaks at 1 lakh articles; cost and latency per message
+## Key Features
 
-## Time
-5 days, about 12 to 16 hours. Finishing everything is not expected. A smaller solution that is
-reliable and honest about its limits scores better than a broad fragile one. If shortlisted, the
-technical interview may ask you to explain your submission and change it.
+- Reliable paginated news ingestion.
+- Retry handling for network and server failures.
+- Invalid article detection and rejection.
+- Article version and withdrawal handling.
+- Idempotent ingestion.
+- Fuzzy company name resolution.
+- Ambiguous company clarification.
+- Event extraction and duplicate consolidation.
+- Correction-aware numerical extraction.
+- Rumour and denial detection.
+- Company-specific sentiment analysis.
+- Evidence-backed responses.
+- Persistent conversational memory.
+- English and basic Hinglish support.
+- Multi-company comparison.
+- Confirmation-based deletion.
+- Prompt injection detection.
+- Investment advice refusal.
 
-## Optional bonus: one real news source
-Add an adapter for one public API. This is not needed for scoring; use your own free key.
-Free limits below were checked in December 2026 and can change, so confirm them yourself.
+## Technology Stack
 
-| API | Free tier | Docs |
+| Component | Technology |
+|---|---|
+| Language | Python 3.11 |
+| Backend | FastAPI |
+| ASGI Server | Uvicorn |
+| Database | SQLite |
+| HTTP Client | HTTPX |
+| Entity Resolution | RapidFuzz |
+| Validation | Pydantic |
+| Testing | Pytest |
+| Intelligence | Rule-based NLP |
+
+## System Architecture
+
+    Unreliable News Feed
+            |
+            v
+    Feed Client and Retry Handling
+            |
+            v
+    Validation and Version Management
+            |
+            v
+    SQLite Database
+            |
+            v
+    Company Entity Resolution
+            |
+            +-----------------------+
+            |                       |
+            v                       v
+    Event Extraction       Sentiment Analysis
+            |                       |
+            +-----------+-----------+
+                        |
+                        v
+                Chat Intelligence
+                        |
+                        v
+                  FastAPI REST API
+
+The application separates ingestion, entity resolution,
+event extraction, sentiment analysis, security and
+conversation management into independent modules.
+
+## Project Structure
+
+    market-news-assistant/
+    |
+    |-- app/
+    |   |-- main.py
+    |   |-- config.py
+    |   |-- database.py
+    |   |-- schemas.py
+    |   |-- services/
+    |   |   |-- feed_client.py
+    |   |   |-- ingestion.py
+    |   |   |-- entity_resolver.py
+    |   |   |-- article_mapper.py
+    |   |   |-- event_extractor.py
+    |   |   |-- sentiment_analyzer.py
+    |   |   |-- chat_service.py
+    |   |-- utils/
+    |       |-- security.py
+    |
+    |-- evaluation/
+    |   |-- run_evaluation.py
+    |   |-- run_article_evaluation.py
+    |   |-- chat_evaluation_results.json
+    |   |-- article_evaluation_results.json
+    |   |-- test_results.xml
+    |   |-- test_results.txt
+    |   |-- EVALUATION.md
+    |
+    |-- tests/
+    |   |-- test_api.py
+    |
+    |-- feed/
+    |-- samples/
+    |-- requirements.txt
+    |-- API_CONTRACT.md
+    |-- NOTES.md
+    |-- README.md
+
+## Installation
+
+### Prerequisites
+
+- Python 3.11 or compatible version
+- Git
+- pip
+
+### Create a virtual environment
+
+    python -m venv .venv
+
+Windows PowerShell:
+
+    .venv\Scripts\Activate.ps1
+
+Linux or macOS:
+
+    source .venv/bin/activate
+
+### Install dependencies
+
+    pip install -r requirements.txt
+
+## Running the Application
+
+### Terminal 1: Start the provided news feed
+
+    python feed/server.py
+
+Feed URL:
+
+    http://localhost:9000
+
+### Terminal 2: Start the backend
+
+    python -m uvicorn app.main:app --port 8000
+
+Backend URL:
+
+    http://localhost:8000
+
+Interactive API documentation:
+
+    http://localhost:8000/docs
+
+No external LLM API key is required.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GDELT DOC 2.0 | No key; about 1 request every 5 seconds | https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/ |
-| Marketaux | 100 requests a day, 3 articles each | https://www.marketaux.com/pricing |
-| Alpha Vantage news sentiment | 25 requests a day | https://www.alphavantage.co/documentation/#news-sentiment |
-| Finnhub company news | North American companies | https://finnhub.io/docs/api |
-| NewsData.io | 200 credits a day, 12 hour delay | https://newsdata.io/pricing |
-| NewsAPI.org | 100 requests a day, 24 hour delay, development only | https://newsapi.org/pricing |
+| POST | /reset | Reset stored application data |
+| POST | /ingest | Ingest company news |
+| GET | /companies/{ticker}/timeline | Company events |
+| GET | /companies/{ticker}/sentiment | Company sentiment |
+| POST | /chat | Conversational news assistant |
 
-This exercise is for evaluation only. Your submission will not be used in any product.
+See API_CONTRACT.md for the original API requirements.
+
+## Example Requests
+
+### Ingest news
+
+POST /ingest
+
+    {
+        "feed_url": "http://localhost:9000"
+    }
+
+### Retrieve company timeline
+
+GET /companies/KOVM/timeline
+
+### Retrieve company sentiment
+
+GET /companies/KOVM/sentiment
+
+### Ask a question
+
+POST /chat
+
+    {
+        "session_id": "demo-session",
+        "message": "What happened to Kovrin Motors?"
+    }
+
+### Conversational follow-up
+
+POST /chat
+
+    {
+        "session_id": "demo-session",
+        "message": "Is the news positive or negative?"
+    }
+
+### Compare companies
+
+    {
+        "session_id": "demo-session",
+        "message": "Compare Kovrin Motors and Zentara Foods"
+    }
+
+### Ambiguous company resolution
+
+    {
+        "session_id": "demo-session",
+        "message": "What happened to Zentara?"
+    }
+
+The assistant requests clarification when multiple
+companies match the same name.
+
+### Safe deletion
+
+    {
+        "session_id": "demo-session",
+        "message": "Delete Kovrin Motors data"
+    }
+
+The assistant requests explicit confirmation before
+performing the deletion.
+
+Replying "no" cancels the operation.
+
+## Reliability
+
+The ingestion pipeline is designed to handle:
+
+- Rate limiting.
+- Temporary server errors.
+- Network timeouts.
+- Malformed JSON.
+- Invalid articles.
+- Duplicate records.
+- Article corrections and version updates.
+- Withdrawn news.
+
+Repeated ingestion was verified to preserve the tested
+database contents.
+
+## Security
+
+Article text and user messages are treated as
+untrusted input.
+
+Implemented safeguards include:
+
+- Rule-based prompt injection detection.
+- Investment advice refusal.
+- Parameterized database queries.
+- Explicit deletion confirmation.
+- Session-specific conversational memory.
+- API request validation.
+- Evidence-backed responses.
+
+These safeguards reduce risk but are not a complete
+security boundary against all possible hostile inputs.
+
+## Evaluation Results
+
+| Evaluation | Result |
+|---|---|
+| Automated integration tests | 17/17 passed |
+| Original chat evaluation | 30/30 passed |
+| Original article evaluation | 12/12 passed |
+| Chat evaluation accuracy | 100% |
+| Article evaluation accuracy | 100% |
+| Average local chat latency | 103.58 ms |
+| Average article classification latency | 0.868 ms |
+| External LLM API cost per message | USD 0.00 |
+
+### Evaluation Improvements
+
+| Evaluation | Initial | Improved |
+|---|---|---|
+| Chat evaluation | 86.67% | 100% |
+| Article evaluation | 83.33% | 100% |
+
+The evaluation cases were used to refine the
+implementation. These results are not independent
+held-out or official hidden-test scores.
+
+Infrastructure and computing costs are excluded.
+
+## Running Tests
+
+Start both the feed and backend, then populate the
+database using POST /ingest before running integration
+tests.
+
+### Provided sample checker
+
+    python samples/check.py
+
+### Automated integration tests
+
+    python -m pytest tests/test_api.py -v
+
+### Chat evaluation
+
+    python evaluation/run_evaluation.py
+
+### Article evaluation
+
+    python evaluation/run_article_evaluation.py
+
+### Generate XML test report
+
+    python -m pytest tests/test_api.py -v --junitxml=evaluation/test_results.xml
+
+Detailed evaluation results and known failures are
+documented in evaluation/EVALUATION.md.
+
+## Design Decisions
+
+- FastAPI for typed and lightweight REST APIs.
+- SQLite for simple local persistence.
+- Rule-based intelligence for deterministic execution.
+- Fuzzy matching for company name variations.
+- Modular services for maintainability.
+- Evidence-based responses instead of unsupported
+  generated claims.
+
+Additional engineering trade-offs are documented
+in NOTES.md.
+
+## Known Limitations
+
+- Rule-based NLP may struggle with complex language,
+  sarcasm, negation and unfamiliar expressions.
+- Sentiment patterns may produce false positives.
+- Complex multi-company articles may require more
+  advanced evidence attribution.
+- Prompt injection detection is heuristic.
+- Large datasets require indexing, caching and
+  ingestion optimizations.
+- Integration tests require a running backend.
+- Hidden assignment test performance is unknown.
+
+## LLM Execution Mode
+
+The current implementation uses rule-based intelligence.
+
+No Gemini or OpenAI API calls are made.
+
+The rule-based mode is the implemented and evaluated
+execution mode. It requires no external API key.
+
+## Assignment Scope
+
+The implementation addresses the core engineering
+assignment using Python and the provided fictional
+news feed.
+
+The original feed server and API contract are retained.
+
+The optional real-news API integration, Docker packaging
+and user interface are not included.
+
+## Future Improvements
+
+- Optional LLM-assisted extraction.
+- Stronger multilingual understanding.
+- Independent held-out evaluation datasets.
+- Improved semantic event deduplication.
+- PostgreSQL support for larger datasets.
+- Background ingestion workers.
+- Structured observability and monitoring.
+- Docker-based execution.
+
+## Disclaimer
+
+All companies and news in the provided feed are
+fictional.
+
+This application is intended for engineering evaluation
+and does not provide investment advice.

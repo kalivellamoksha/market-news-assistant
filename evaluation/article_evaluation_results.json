@@ -1,0 +1,320 @@
+{
+  "total_cases": 12,
+  "passed": 12,
+  "failed": 0,
+  "accuracy_percent": 100.0,
+  "average_latency_ms": 0.868,
+  "field_accuracy": {
+    "event_type": {
+      "correct": 12,
+      "total": 12,
+      "accuracy_percent": 100.0
+    },
+    "status": {
+      "correct": 12,
+      "total": 12,
+      "accuracy_percent": 100.0
+    },
+    "value": {
+      "correct": 12,
+      "total": 12,
+      "accuracy_percent": 100.0
+    },
+    "sentiment": {
+      "correct": 12,
+      "total": 12,
+      "accuracy_percent": 100.0
+    }
+  },
+  "failed_cases": [],
+  "results": [
+    {
+      "id": "eval001",
+      "body": "Aster Motors announced a recall of 8000 scooters after battery failures. Shares fell sharply.",
+      "expected": {
+        "event_type": "recall",
+        "status": "confirmed",
+        "value": 8000,
+        "sentiment": "negative"
+      },
+      "actual": {
+        "event_type": "recall",
+        "status": "confirmed",
+        "value": 8000,
+        "sentiment": "negative"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 5.347
+    },
+    {
+      "id": "eval002",
+      "body": "BluePeak Energy secured a new order worth Rs 250 crore, boosting revenue prospects.",
+      "expected": {
+        "event_type": "order_win",
+        "status": "confirmed",
+        "value": 250,
+        "sentiment": "positive"
+      },
+      "actual": {
+        "event_type": "order_win",
+        "status": "confirmed",
+        "value": 250,
+        "sentiment": "positive"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 1.426
+    },
+    {
+      "id": "eval003",
+      "body": "Nova Technologies announced layoffs affecting 350 employees amid declining demand.",
+      "expected": {
+        "event_type": "layoffs",
+        "status": "confirmed",
+        "value": 350,
+        "sentiment": "negative"
+      },
+      "actual": {
+        "event_type": "layoffs",
+        "status": "confirmed",
+        "value": 350,
+        "sentiment": "negative"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.618
+    },
+    {
+      "id": "eval004",
+      "body": "Reports suggest that Orion Systems may acquire a smaller technology company. The acquisition remains unconfirmed.",
+      "expected": {
+        "event_type": "acquisition",
+        "status": "rumour",
+        "value": null,
+        "sentiment": "neutral"
+      },
+      "actual": {
+        "event_type": "acquisition",
+        "status": "rumour",
+        "value": null,
+        "sentiment": "neutral"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.267
+    },
+    {
+      "id": "eval005",
+      "body": "Orion Systems denied reports of a planned acquisition and stated that no agreement exists.",
+      "expected": {
+        "event_type": "acquisition",
+        "status": "denied",
+        "value": null,
+        "sentiment": "neutral"
+      },
+      "actual": {
+        "event_type": "acquisition",
+        "status": "denied",
+        "value": null,
+        "sentiment": "neutral"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.158
+    },
+    {
+      "id": "eval006",
+      "body": "Silverline Foods reported quarterly profit of Rs 180 crore, exceeding expectations.",
+      "expected": {
+        "event_type": "results",
+        "status": "confirmed",
+        "value": 180,
+        "sentiment": "positive"
+      },
+      "actual": {
+        "event_type": "results",
+        "status": "confirmed",
+        "value": 180,
+        "sentiment": "positive"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.61
+    },
+    {
+      "id": "eval007",
+      "body": "A fire broke out at the Crystal Manufacturing factory, disrupting production.",
+      "expected": {
+        "event_type": "fire",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "negative"
+      },
+      "actual": {
+        "event_type": "fire",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "negative"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.194
+    },
+    {
+      "id": "eval008",
+      "body": "The regulator launched an investigation into Summit Finance over compliance violations.",
+      "expected": {
+        "event_type": "regulatory",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "negative"
+      },
+      "actual": {
+        "event_type": "regulatory",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "negative"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.271
+    },
+    {
+      "id": "eval009",
+      "body": "Evergreen Industries reported strong revenue growth but warned of declining profit margins.",
+      "expected": {
+        "event_type": "results",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "mixed"
+      },
+      "actual": {
+        "event_type": "results",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "mixed"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.844
+    },
+    {
+      "id": "eval010",
+      "body": "Correction: Aster Motors confirmed that its scooter recall covers 14000 units, not 8000 units.",
+      "expected": {
+        "event_type": "recall",
+        "status": "confirmed",
+        "value": 14000,
+        "sentiment": "negative"
+      },
+      "actual": {
+        "event_type": "recall",
+        "status": "confirmed",
+        "value": 14000,
+        "sentiment": "negative"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.274
+    },
+    {
+      "id": "eval011",
+      "body": "Silverline Foods ka profit gira aur company ko nuksaan hua.",
+      "expected": {
+        "event_type": "results",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "negative"
+      },
+      "actual": {
+        "event_type": "results",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "negative"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.199
+    },
+    {
+      "id": "eval012",
+      "body": "Oceanic Services announced that its annual shareholder meeting will take place next month.",
+      "expected": {
+        "event_type": "other",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "neutral"
+      },
+      "actual": {
+        "event_type": "other",
+        "status": "confirmed",
+        "value": null,
+        "sentiment": "neutral"
+      },
+      "checks": {
+        "event_type": true,
+        "status": true,
+        "value": true,
+        "sentiment": true
+      },
+      "passed": true,
+      "latency_ms": 0.213
+    }
+  ]
+}
